@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomaHub - Mini E-Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">SomaHub</h1>
+                <nav class="nav">
+                    <button id="loginBtn" class="btn btn-outline">Login</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Login Modal -->
+                <div id="loginModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h2>Welcome to SomaHub</h2>
+                        <form id="loginForm" class="auth-form">
+                            <input type="email" id="email" placeholder="Email" required>
+                            <input type="password" id="password" placeholder="Password" required>
+                            <button type="submit" class="btn btn-primary">Login / Sign Up</button>
+                        </form>
+                        <p class="demo-note">Note: This is a demo. No real authentication.</p>
+                    </div>
+                </div>
+
+                <!-- Courses View -->
+                <div id="coursesView">
+                    <div class="view-header">
+                        <h2 class="animate-fade-in">Available Courses</h2>
+                        <div class="search-container">
+                            <input type="text" id="searchInput" placeholder="Search courses..." class="search-input">
+                        </div>
+                    </div>
+                    <div id="coursesList" class="courses-grid"></div>
+                </div>
+
+                <!-- Course Detail View -->
+                <div id="courseDetailView" class="hidden">
+                    <div class="view-header">
+                        <button id="backBtn" class="btn btn-outline animate-slide-in-left">← Back to Courses</button>
+                        <h2 id="courseDetailTitle" class="animate-fade-in"></h2>
+                    </div>
+                    <div class="course-detail">
+                        <div class="course-info animate-slide-in-left">
+                            <p id="courseDetailDescription" class="course-description"></p>
+                            <div class="course-meta">
+                                <span id="courseLevel" class="badge"></span>
+                                <span id="courseTime" class="badge badge-secondary"></span>
+                            </div>
+                            <div class="progress-section">
+                                <div class="progress-header">
+                                    <h3>Progress</h3>
+                                    <span id="progressText" class="progress-text">0% Complete</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="progressFill" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            <button id="completeCourseBtn" class="btn btn-primary btn-large pulse-on-hover">
+                                Mark as Completed
+                            </button>
+                        </div>
+                        <div class="lessons-section animate-slide-in-right">
+                            <h3>Course Lessons</h3>
+                            <div id="lessonsList" class="lessons-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Celebration Elements -->
+        <div id="celebration" class="celebration hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
